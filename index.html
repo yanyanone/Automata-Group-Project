@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendPo</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>AttendPo</h1>
+        <p>Student Attendance Rule Checker</p>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Attendance DFA Simulator</h2>
+            <p>
+                Enter an attendance sequence to check whether it
+                follows the attendance rule.
+            </p>
+            <p class="rule">
+                Rule: A student may have at most two consecutive absences.
+            </p>
+        </section>
+
+        <div class="attendance-layout">
+            <section class="result-section">
+                <h3>Validation Result</h3>
+                <p id="result">Your result will appear here.</p>
+            </section>
+
+            <section class="checker">
+                <label for="attendanceInput">
+                    Enter Attendance Sequence
+                </label>
+
+                <input
+                    type="text"
+                    id="attendanceInput"
+                    placeholder="Example: P A A P L"
+                    autocomplete="off"
+                >
+
+                <p class="hint">
+                    P = Present | A = Absent | L = Late
+                </p>
+
+                <div class="buttons">
+                    <button id="checkButton">Check Attendance</button>
+                    <button id="resetButton" class="reset-btn">Reset</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="transition-section">
+            <h3>DFA Transition History</h3>
+
+            <div id="transitionHistory">
+                <p>Run the simulator to see the state transitions.</p>
+            </div>
+        </section>
+
+        <section class="dfa-section">
+    <h3>DFA State Transition Diagram</h3>
+
+    <button
+        type="button"
+        id="diagramToggle"
+        class="diagram-toggle"
+        aria-expanded="false"
+        aria-controls="diagramContent"
+    >Show DFA Diagram</button>
+
+    <p class="diagram-description">
+        This diagram shows how AttendPo processes
+        each attendance symbol.
+    </p>
+
+    <div id="diagramContent" hidden>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 360"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <marker id="arrow"
+                    markerWidth="10"
+                    markerHeight="10"
+                    refX="9"
+                    refY="3"
+                    orient="auto">
+                    <path d="M0,0 L0,6 L9,3 Z"
+                          fill="#475569"/>
+                </marker>
+            </defs>
+
+            <!-- Starting Arrow-->
+            <path d="M15 170 H75"
+                  stroke="#475569"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <!-- q0 to q1 -->
+            <path d="M125 145 Q165 85 205 145"
+                  stroke="#475569"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="165" y="95" text-anchor="middle">A</text>
+
+            <!-- q1 to q2 -->
+            <path d="M255 145 Q295 85 335 145"
+                  stroke="#475569"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="295" y="95" text-anchor="middle">A</text>
+
+            <!-- q2 to q3 -->
+            <path d="M385 145 Q425 85 465 145"
+                  stroke="#dc2626"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="425" y="95"
+                  text-anchor="middle"
+                  fill="#dc2626">A</text>
+
+            <!-- q0 self-loop po sila -->
+            <path d="M95 135 C55 75 135 35 125 130"
+                  stroke="#475569"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="85" y="45" text-anchor="middle">P, L</text>
+
+            <!-- q1 self-loop po sila-->
+            <path d="M225 135 C185 75 265 35 255 130"
+                  stroke="#475569"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="215" y="45" text-anchor="middle">P, L</text>
+
+            <!-- q2 self-loop po sila -->
+            <path d="M355 135 C315 75 395 35 385 130"
+                  stroke="#475569"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="345" y="45" text-anchor="middle">P, L</text>
+
+            <!-- q3 self-loop po sila -->
+            <path d="M495 135 C455 75 535 35 525 130"
+                  stroke="#dc2626"
+                  stroke-width="2"
+                  fill="none"
+                  marker-end="url(#arrow)"/>
+
+            <text x="485" y="45"
+                  text-anchor="middle"
+                  fill="#dc2626">P, A, L</text>
+
+            <!-- q0 -->
+            <circle cx="100" cy="170" r="25"
+                    fill="#dbeafe"
+                    stroke="#2563eb"
+                    stroke-width="2"/>
+
+            <circle cx="100" cy="170" r="20"
+                    fill="none"
+                    stroke="#2563eb"
+                    stroke-width="1.5"/>
+
+            <text x="100" y="175"
+                  text-anchor="middle"
+                  font-weight="bold">q0</text>
+
+            <!-- q1 -->
+            <circle cx="230" cy="170" r="25"
+                    fill="#dbeafe"
+                    stroke="#2563eb"
+                    stroke-width="2"/>
+
+            <circle cx="230" cy="170" r="20"
+                    fill="none"
+                    stroke="#2563eb"
+                    stroke-width="1.5"/>
+
+            <text x="230" y="175"
+                  text-anchor="middle"
+                  font-weight="bold">q1</text>
+
+            <!-- q2 -->
+            <circle cx="360" cy="170" r="25"
+                    fill="#dbeafe"
+                    stroke="#2563eb"
+                    stroke-width="2"/>
+
+            <circle cx="360" cy="170" r="20"
+                    fill="none"
+                    stroke="#2563eb"
+                    stroke-width="1.5"/>
+
+            <text x="360" y="175"
+                  text-anchor="middle"
+                  font-weight="bold">q2</text>
+
+            <!-- q3 -->
+            <circle cx="490" cy="170" r="25"
+                    fill="#fee2e2"
+                    stroke="#dc2626"
+                    stroke-width="2"/>
+
+            <text x="490" y="175"
+                  text-anchor="middle"
+                  font-weight="bold"
+                  fill="#991b1b">q3</text>
+
+            <!-- ito po yung State  -->
+            <text x="100" y="220" text-anchor="middle">0 absences</text>
+            <text x="230" y="220" text-anchor="middle">1 absence</text>
+            <text x="360" y="220" text-anchor="middle">2 absences</text>
+            <text x="490" y="220" text-anchor="middle">3+ absences</text>
+
+            <!-- dapat po daw lagyan ng legend para mas clear po-->
+            <text x="100" y="290" text-anchor="middle"
+                  fill="#2563eb">Accepting states: q0, q1, q2</text>
+
+            <text x="490" y="290" text-anchor="middle"
+                  fill="#dc2626">Rejecting state: q3</text>
+
+        </svg>
+    </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <footer>
+        <p>AttendPo: footer po to eyy </p>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
